@@ -5,7 +5,7 @@ import Vapi from '@vapi-ai/web';
 
 interface VapiAssistantProps {
   assistantId?: string;
-  assistantConfig?: any;
+  assistantConfig?: Record<string, unknown>;
   publicKey: string;
 }
 
@@ -45,7 +45,7 @@ export default function VapiAssistant({
         setIsSessionActive(false);
       });
 
-      vapiRef.current.on('volume-level', (volume) => {
+      vapiRef.current.on('volume-level', () => {
         // Handle volume level updates if needed
       });
 
@@ -75,8 +75,8 @@ export default function VapiAssistant({
       } else {
         throw new Error('Either assistantId or assistantConfig must be provided');
       }
-    } catch (err: any) {
-      setError(err.message || 'Failed to start call');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to start call');
       setIsLoading(false);
     }
   };
